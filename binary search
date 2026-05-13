@@ -1,0 +1,38 @@
+#include <iostream>
+using namespace std;
+
+int binarySearch(int arr[], int start, int end, int key)
+{
+    // Base condition
+    if(start > end)
+        return -1;
+
+    int mid = (start + end) / 2;
+
+    // If element found
+    if(arr[mid] == key)
+        return mid;
+
+    // Search in left side
+    if(key < arr[mid])
+        return binarySearch(arr, start, mid - 1, key);
+
+    // Search in right side
+    return binarySearch(arr, mid + 1, end, key);
+}
+
+int main()
+{
+    int arr[] = {10, 20, 30, 40, 50};
+    int key = 30;
+    int n = 5;
+
+    int result = binarySearch(arr, 0, n - 1, key);
+
+    if(result != -1)
+        cout << "Element found at index " << result;
+    else
+        cout << "Element not found";
+
+    return 0;
+}
